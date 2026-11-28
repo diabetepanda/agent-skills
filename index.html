@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Skill 收藏 — 給 AI 助理用的 skill 清單</title>
+<meta name="description" content="從 X 與 GitHub 蒐集、逐項核實的 agent skill（SKILL.md），可裝進 Muse／Claude Code 等 AI 助理。">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#fafafa;color:#1a1a1a;line-height:1.6}
+header{background:#111827;color:#fff;padding:40px 20px 32px} .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1{margin:0 0 8px;font-size:28px} .sub{color:#cbd5e1;margin:0 0 4px} .meta-line{color:#94a3b8;font-size:13px;margin:0}
+.toolbar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e7eb;padding:12px 0;z-index:10}
+.toolbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1;min-width:200px;padding:10px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 4px}
+.chip{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.chip.active{background:#111827;color:#fff;border-color:#111827}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:20px 0 40px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.name{font-weight:700;color:#111827;text-decoration:none;font-size:16px} .name:hover{text-decoration:underline}
+.stars{color:#b45309;font-weight:700;white-space:nowrap;font-size:14px}
+.meta{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+.cat{background:#eef2ff;color:#3730a3;border-radius:6px;padding:2px 8px;font-size:12px}
+.badge{border-radius:6px;padding:2px 8px;font-size:12px} .badge.ok{background:#ecfdf5;color:#047857} .badge.warn{background:#fffbeb;color:#b45309} .badge.ref{background:#f3f4f6;color:#4b5563}
+.summary{margin:0 0 10px;font-size:14px;color:#374151}
+.repo{font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.repo a{color:#2563eb;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .repo a:hover{text-decoration:underline}
+.repo code{background:#f3f4f6;border-radius:4px;padding:1px 6px;color:#374151;white-space:nowrap}
+.extra{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:40px}
+.extra h2{margin:0 0 8px;font-size:18px} .extra li{margin-bottom:8px;font-size:14px} .extra a{color:#2563eb}
+footer{color:#6b7280;font-size:13px;padding:0 0 40px} footer a{color:#2563eb}
+.empty{display:none;text-align:center;color:#6b7280;padding:40px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Agent Skill 收藏</h1>
+<p class="sub">從 X 與 GitHub 蒐集、逐項核實的 agent skill（SKILL.md），可裝進 Muse／Claude Code 等 AI 助理使用。</p>
+<p class="meta-line">共 160 項 · 快照日期 2026-11-28 · 星數為收錄當日所見 · 安裝方式見各倉庫 README，一般為 npx skills add 或複製 skills 資料夾</p>
+</div></header>
+<div class="toolbar"><div class="wrap">
+<input id="q" type="search" placeholder="搜尋 skill 名稱、倉庫、說明…" autocomplete="off">
+</div></div>
+<main class="wrap">
+<div class="chips" id="chips"><button class="chip active" data-cat="全部">全部 160</button><button class="chip" data-cat="開發流程">開發流程 44</button><button class="chip" data-cat="研究與分析">研究與分析 44</button><button class="chip" data-cat="其他">其他 16</button><button class="chip" data-cat="設計與前端">設計與前端 11</button><button class="chip" data-cat="工具與自動化">工具與自動化 10</button><button class="chip" data-cat="接案賺錢">接案賺錢 10</button><button class="chip" data-cat="文件與簡報">文件與簡報 8</button><button class="chip" data-cat="寫作與溝通">寫作與溝通 8</button><button class="chip" data-cat="收款管理">收款管理 4</button><button class="chip" data-cat="Agent 市集">Agent 市集 4</button><button class="chip" data-cat="經營方法">經營方法 1</button></div>
+<div class="grid" id="grid">
+<article class="card" data-cat="工具與自動化" data-search="ask-matt mattpocock/skills ask-matt 依任務情境推薦最適合的技能與流程">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/ask-matt" target="_blank" rel="noopener">ask-matt</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">依任務情境推薦最適合的技能與流程</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>ask-matt</code></div>
+</article><article class="card" data-cat="開發流程" data-search="code-review mattpocock/skills code-review 對照規範與需求，審查指定範圍內的程式變更">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/code-review" target="_blank" rel="noopener">code-review</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">對照規範與需求，審查指定範圍內的程式變更</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>code-review</code></div>
+</article><article class="card" data-cat="開發流程" data-search="codebase-design mattpocock/skills codebase-design 協助設計模組介面，讓程式更好測試與維護">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/codebase-design" target="_blank" rel="noopener">codebase-design</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助設計模組介面，讓程式更好測試與維護</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>codebase-design</code></div>
+</article><article class="card" data-cat="開發流程" data-search="diagnosing-bugs mattpocock/skills diagnosing-bugs 協助系統化排查疑難錯誤與效能衰退問題">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/diagnosing-bugs" target="_blank" rel="noopener">diagnosing-bugs</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助系統化排查疑難錯誤與效能衰退問題</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>diagnosing-bugs</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="domain-modeling mattpocock/skills domain-modeling 協助梳理領域術語並沉澱為詞彙表與決策紀錄">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/domain-modeling" target="_blank" rel="noopener">domain-modeling</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助梳理領域術語並沉澱為詞彙表與決策紀錄</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>domain-modeling</code></div>
+</article><article class="card" data-cat="工具與自動化" data-search="git-guardrails-claude-code mattpocock/skills git-guardrails-claude-code 設定安全掛鉤攔截危險的版控指令">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/misc/git-guardrails-claude-code" target="_blank" rel="noopener">git-guardrails-claude-code</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">設定安全掛鉤攔截危險的版控指令</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>git-guardrails-claude-code</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="grill-me mattpocock/skills grill-me 以嚴格追問檢驗並打磨計畫或設計方案">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/grill-me" target="_blank" rel="noopener">grill-me</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">以嚴格追問檢驗並打磨計畫或設計方案</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>grill-me</code></div>
+</article><article class="card" data-cat="文件與簡報" data-search="grill-with-docs mattpocock/skills grill-with-docs 透過連續追問打磨方案並同步產出決策文件">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/grill-with-docs" target="_blank" rel="noopener">grill-with-docs</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">文件與簡報</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">透過連續追問打磨方案並同步產出決策文件</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>grill-with-docs</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="grilling mattpocock/skills grilling 連續尖銳提問壓力測試使用者的想法決策">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/grilling" target="_blank" rel="noopener">grilling</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">連續尖銳提問壓力測試使用者的想法決策</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>grilling</code></div>
+</article><article class="card" data-cat="文件與簡報" data-search="handoff mattpocock/skills handoff 將對話整理成可交接給其他助理的文件">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/handoff" target="_blank" rel="noopener">handoff</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">文件與簡報</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">將對話整理成可交接給其他助理的文件</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>handoff</code></div>
+</article><article class="card" data-cat="開發流程" data-search="implement mattpocock/skills implement 依據規格文件完成一項指定的開發任務">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/implement" target="_blank" rel="noopener">implement</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">依據規格文件完成一項指定的開發任務</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>implement</code></div>
+</article><article class="card" data-cat="開發流程" data-search="implement-spec mattpocock/skills implement-spec 將已拆解的規格與票據逐項實作成程式碼">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/implement-spec" target="_blank" rel="noopener">implement-spec</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">將已拆解的規格與票據逐項實作成程式碼</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>implement-spec</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="improve-codebase-architecture mattpocock/skills improve-codebase-architecture 掃描程式碼庫找出架構優化機會並以視覺報告呈現">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/improve-codebase-architecture" target="_blank" rel="noopener">improve-codebase-architecture</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">掃描程式碼庫找出架構優化機會並以視覺報告呈現</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>improve-codebase-architecture</code></div>
+</article><article class="card" data-cat="開發流程" data-search="migrate-to-shoehorn mattpocock/skills migrate-to-shoehorn 協助測試改用 shoehorn 建立部分資料">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/misc/migrate-to-shoehorn" target="_blank" rel="noopener">migrate-to-shoehorn</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助測試改用 shoehorn 建立部分資料</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>migrate-to-shoehorn</code></div>
+</article><article class="card" data-cat="寫作與溝通" data-search="pr mattpocock/skills pr 協助撰寫清晰完整的合併請求說明">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/pr" target="_blank" rel="noopener">pr</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">寫作與溝通</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助撰寫清晰完整的合併請求說明</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>pr</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="prototype mattpocock/skills prototype 快速打造可丟棄原型驗證想法與介面">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/prototype" target="_blank" rel="noopener">prototype</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">快速打造可丟棄原型驗證想法與介面</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>prototype</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="research mattpocock/skills research 查閱可信來源整理研究成果存入專案">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/research" target="_blank" rel="noopener">research</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">查閱可信來源整理研究成果存入專案</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>research</code></div>
+</article><article class="card" data-cat="開發流程" data-search="retro mattpocock/skills retro 回顧本次程式開發過程並提出改進建議">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/retro" target="_blank" rel="noopener">retro</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">回顧本次程式開發過程並提出改進建議</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>retro</code></div>
+</article><article class="card" data-cat="開發流程" data-search="scaffold-exercises mattpocock/skills scaffold-exercises 快速搭建含題目解答與說明的練習課程目錄">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/misc/scaffold-exercises" target="_blank" rel="noopener">scaffold-exercises</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">快速搭建含題目解答與說明的練習課程目錄</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>scaffold-exercises</code></div>
+</article><article class="card" data-cat="工具與自動化" data-search="setup-matt-pocock-skills mattpocock/skills setup-matt-pocock-skills 一次設定好專案追蹤器標籤與文件架構">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/setup-matt-pocock-skills" target="_blank" rel="noopener">setup-matt-pocock-skills</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">一次設定好專案追蹤器標籤與文件架構</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>setup-matt-pocock-skills</code></div>
+</article><article class="card" data-cat="開發流程" data-search="setup-pre-commit mattpocock/skills setup-pre-commit 設定提交前自動檢查格式、型別與測試的鉤子">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/misc/setup-pre-commit" target="_blank" rel="noopener">setup-pre-commit</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">設定提交前自動檢查格式、型別與測試的鉤子</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>setup-pre-commit</code></div>
+</article><article class="card" data-cat="開發流程" data-search="tdd mattpocock/skills tdd 以測試先行方式開發功能或修復錯誤">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/tdd" target="_blank" rel="noopener">tdd</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">以測試先行方式開發功能或修復錯誤</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>tdd</code></div>
+</article><article class="card" data-cat="寫作與溝通" data-search="teach mattpocock/skills teach 在工作區內循序教使用者學會新技能">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/teach" target="_blank" rel="noopener">teach</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">寫作與溝通</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">在工作區內循序教使用者學會新技能</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>teach</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="to-questionnaire mattpocock/skills to-questionnaire 把難定案的決策轉成問卷請他人填答">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/to-questionnaire" target="_blank" rel="noopener">to-questionnaire</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">把難定案的決策轉成問卷請他人填答</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>to-questionnaire</code></div>
+</article><article class="card" data-cat="文件與簡報" data-search="to-spec mattpocock/skills to-spec 將對話整理成規格並發布到追蹤器">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/to-spec" target="_blank" rel="noopener">to-spec</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">文件與簡報</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">將對話整理成規格並發布到追蹤器</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>to-spec</code></div>
+</article><article class="card" data-cat="開發流程" data-search="to-tickets mattpocock/skills to-tickets 將計畫拆解為標明阻塞關係的工單">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/to-tickets" target="_blank" rel="noopener">to-tickets</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">將計畫拆解為標明阻塞關係的工單</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>to-tickets</code></div>
+</article><article class="card" data-cat="開發流程" data-search="triage mattpocock/skills triage 分類驗證議題與合併請求並寫執行摘要">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/triage" target="_blank" rel="noopener">triage</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">分類驗證議題與合併請求並寫執行摘要</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>triage</code></div>
+</article><article class="card" data-cat="寫作與溝通" data-search="wait-what mattpocock/skills wait-what 發現訊息沒說清楚時停下重新表達">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/wait-what" target="_blank" rel="noopener">wait-what</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">寫作與溝通</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">發現訊息沒說清楚時停下重新表達</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>wait-what</code></div>
+</article><article class="card" data-cat="開發流程" data-search="wayfinder mattpocock/skills wayfinder 將龐大工作拆成決策工單逐步釐清方向">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/wayfinder" target="_blank" rel="noopener">wayfinder</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">將龐大工作拆成決策工單逐步釐清方向</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>wayfinder</code></div>
+</article><article class="card" data-cat="工具與自動化" data-search="wizard mattpocock/skills wizard 產生互動式嚮導協助完成人工設定">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/wizard" target="_blank" rel="noopener">wizard</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">產生互動式嚮導協助完成人工設定</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>wizard</code></div>
+</article><article class="card" data-cat="開發流程" data-search="writing-for-agents mattpocock/skills writing-for-agents 幫ai撰寫與編修技能及指示文件">
+  <div class="card-top"><a class="name" href="https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/writing-for-agents" target="_blank" rel="noopener">writing-for-agents</a><span class="stars">★ 334,312</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">幫AI撰寫與編修技能及指示文件</p>
+  <div class="repo"><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a><code>writing-for-agents</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="brainstorming obra/superpowers brainstorming 創意發想前先梳理構想方向">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/brainstorming" target="_blank" rel="noopener">brainstorming</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">創意發想前先梳理構想方向</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>brainstorming</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="diagnosing-superpowers obra/superpowers diagnosing-superpowers 診斷任務出錯原因並找出癥結">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/diagnosing-superpowers" target="_blank" rel="noopener">diagnosing-superpowers</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">診斷任務出錯原因並找出癥結</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>diagnosing-superpowers</code></div>
+</article><article class="card" data-cat="工具與自動化" data-search="dispatching-parallel-agents obra/superpowers dispatching-parallel-agents 同時派發多個獨立任務並行處理">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/dispatching-parallel-agents" target="_blank" rel="noopener">dispatching-parallel-agents</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">同時派發多個獨立任務並行處理</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>dispatching-parallel-agents</code></div>
+</article><article class="card" data-cat="開發流程" data-search="executing-plans obra/superpowers executing-plans 按計畫逐步執行實作任務">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/executing-plans" target="_blank" rel="noopener">executing-plans</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">按計畫逐步執行實作任務</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>executing-plans</code></div>
+</article><article class="card" data-cat="開發流程" data-search="finishing-a-development-branch obra/superpowers finishing-a-development-branch 完成功能後決定如何整合分支">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/finishing-a-development-branch" target="_blank" rel="noopener">finishing-a-development-branch</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">完成功能後決定如何整合分支</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>finishing-a-development-branch</code></div>
+</article><article class="card" data-cat="開發流程" data-search="receiving-code-review obra/superpowers receiving-code-review 收到審查意見時先驗證再修改，不盲從">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/receiving-code-review" target="_blank" rel="noopener">receiving-code-review</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">收到審查意見時先驗證再修改，不盲從</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>receiving-code-review</code></div>
+</article><article class="card" data-cat="開發流程" data-search="requesting-code-review obra/superpowers requesting-code-review 完成任務或合併前，主動檢查成果是否符合需求">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/requesting-code-review" target="_blank" rel="noopener">requesting-code-review</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">完成任務或合併前，主動檢查成果是否符合需求</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>requesting-code-review</code></div>
+</article><article class="card" data-cat="開發流程" data-search="subagent-driven-development obra/superpowers subagent-driven-development 執行實作計畫時，分派獨立任務給子代理人並行完成">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/subagent-driven-development" target="_blank" rel="noopener">subagent-driven-development</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">執行實作計畫時，分派獨立任務給子代理人並行完成</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>subagent-driven-development</code></div>
+</article><article class="card" data-cat="開發流程" data-search="systematic-debugging obra/superpowers systematic-debugging 遇到錯誤或測試失敗時，有系統地定位問題再提出修復">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/systematic-debugging" target="_blank" rel="noopener">systematic-debugging</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">遇到錯誤或測試失敗時，有系統地定位問題再提出修復</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>systematic-debugging</code></div>
+</article><article class="card" data-cat="開發流程" data-search="test-driven-development obra/superpowers test-driven-development 實作功能或修復錯誤前，先寫測試再撰寫程式碼">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/test-driven-development" target="_blank" rel="noopener">test-driven-development</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">實作功能或修復錯誤前，先寫測試再撰寫程式碼</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>test-driven-development</code></div>
+</article><article class="card" data-cat="開發流程" data-search="using-git-worktrees obra/superpowers using-git-worktrees 為新功能建立隔離的工作區以便安心開發">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/using-git-worktrees" target="_blank" rel="noopener">using-git-worktrees</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">為新功能建立隔離的工作區以便安心開發</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>using-git-worktrees</code></div>
+</article><article class="card" data-cat="工具與自動化" data-search="using-superpowers obra/superpowers using-superpowers 對話開始時先查找並啟用合適技能，再回應使用者">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/using-superpowers" target="_blank" rel="noopener">using-superpowers</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">對話開始時先查找並啟用合適技能，再回應使用者</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>using-superpowers</code></div>
+</article><article class="card" data-cat="開發流程" data-search="verification-before-completion obra/superpowers verification-before-completion 完工前先跑驗證，以實證確認成果再宣稱完成">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/verification-before-completion" target="_blank" rel="noopener">verification-before-completion</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">完工前先跑驗證，以實證確認成果再宣稱完成</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>verification-before-completion</code></div>
+</article><article class="card" data-cat="開發流程" data-search="writing-plans obra/superpowers writing-plans 動手寫程式前，先把多步驟任務排成執行計畫">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/writing-plans" target="_blank" rel="noopener">writing-plans</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">動手寫程式前，先把多步驟任務排成執行計畫</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>writing-plans</code></div>
+</article><article class="card" data-cat="工具與自動化" data-search="writing-skills obra/superpowers writing-skills 協助新建、修改與驗證技能，確保上線前可用">
+  <div class="card-top"><a class="name" href="https://github.com/obra/superpowers/tree/HEAD/skills/writing-skills" target="_blank" rel="noopener">writing-skills</a><span class="stars">★ 328,371</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助新建、修改與驗證技能，確保上線前可用</p>
+  <div class="repo"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a><code>writing-skills</code></div>
+</article><article class="card" data-cat="其他" data-search="academy-guide anthropics/skills academy-guide 協助規劃學習路徑並提供課程指引">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/academy-guide" target="_blank" rel="noopener">academy-guide</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助規劃學習路徑並提供課程指引</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>academy-guide</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="algorithmic-art anthropics/skills algorithmic-art 用程式生成可互動調整的演算藝術作品">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/algorithmic-art" target="_blank" rel="noopener">algorithmic-art</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">用程式生成可互動調整的演算藝術作品</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>algorithmic-art</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="brand-guidelines anthropics/skills brand-guidelines 套用官方品牌色彩與字體打造一致視覺">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/brand-guidelines" target="_blank" rel="noopener">brand-guidelines</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">套用官方品牌色彩與字體打造一致視覺</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>brand-guidelines</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="canvas-design anthropics/skills canvas-design 製作海報與靜態視覺設計並輸出圖檔">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/canvas-design" target="_blank" rel="noopener">canvas-design</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">製作海報與靜態視覺設計並輸出圖檔</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>canvas-design</code></div>
+</article><article class="card" data-cat="開發流程" data-search="claude-api anthropics/skills claude-api 協助串接模型介面並開發相關應用">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/claude-api" target="_blank" rel="noopener">claude-api</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助串接模型介面並開發相關應用</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>claude-api</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="discernment-nudge anthropics/skills discernment-nudge 引導使用者批判思考並審慎判斷資訊">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/discernment-nudge" target="_blank" rel="noopener">discernment-nudge</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">引導使用者批判思考並審慎判斷資訊</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>discernment-nudge</code></div>
+</article><article class="card" data-cat="寫作與溝通" data-search="doc-coauthoring anthropics/skills doc-coauthoring 引導使用者循序共寫文件、提案與技術規格">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/doc-coauthoring" target="_blank" rel="noopener">doc-coauthoring</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">寫作與溝通</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">引導使用者循序共寫文件、提案與技術規格</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>doc-coauthoring</code></div>
+</article><article class="card" data-cat="文件與簡報" data-search="docx anthropics/skills docx 協助建立、讀取與編輯 word 文件及範本">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/docx" target="_blank" rel="noopener">docx</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">文件與簡報</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助建立、讀取與編輯 Word 文件及範本</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>docx</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="frontend-design anthropics/skills frontend-design 協助打造獨特有質感的介面視覺設計">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/frontend-design" target="_blank" rel="noopener">frontend-design</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助打造獨特有質感的介面視覺設計</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>frontend-design</code></div>
+</article><article class="card" data-cat="寫作與溝通" data-search="internal-comms anthropics/skills internal-comms 依公司格式撰寫各類內部溝通訊息">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/internal-comms" target="_blank" rel="noopener">internal-comms</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">寫作與溝通</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">依公司格式撰寫各類內部溝通訊息</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>internal-comms</code></div>
+</article><article class="card" data-cat="開發流程" data-search="mcp-builder anthropics/skills mcp-builder 指導建立高品質 mcp 伺服器串接外部服務">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/mcp-builder" target="_blank" rel="noopener">mcp-builder</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">指導建立高品質 MCP 伺服器串接外部服務</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>mcp-builder</code></div>
+</article><article class="card" data-cat="文件與簡報" data-search="pdf anthropics/skills pdf 協助讀取、擷取、合併與編輯 pdf 檔案">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/pdf" target="_blank" rel="noopener">pdf</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">文件與簡報</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助讀取、擷取、合併與編輯 PDF 檔案</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>pdf</code></div>
+</article><article class="card" data-cat="文件與簡報" data-search="pptx anthropics/skills pptx 讓助理製作與解析簡報檔案並提取內容">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/pptx" target="_blank" rel="noopener">pptx</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">文件與簡報</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">讓助理製作與解析簡報檔案並提取內容</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>pptx</code></div>
+</article><article class="card" data-cat="開發流程" data-search="skill-creator anthropics/skills skill-creator 讓助理從零建立、優化技能並評測成效">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/skill-creator" target="_blank" rel="noopener">skill-creator</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">讓助理從零建立、優化技能並評測成效</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>skill-creator</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="slack-gif-creator anthropics/skills slack-gif-creator 讓助理製作適用於即時通訊的動畫圖片">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/slack-gif-creator" target="_blank" rel="noopener">slack-gif-creator</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">讓助理製作適用於即時通訊的動畫圖片</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>slack-gif-creator</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="theme-factory anthropics/skills theme-factory 讓助理為成品套用現成配色與字體主題">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/theme-factory" target="_blank" rel="noopener">theme-factory</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">讓助理為成品套用現成配色與字體主題</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>theme-factory</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="web-artifacts-builder anthropics/skills web-artifacts-builder 讓助理打造多元件互動式網頁成品">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/web-artifacts-builder" target="_blank" rel="noopener">web-artifacts-builder</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">讓助理打造多元件互動式網頁成品</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>web-artifacts-builder</code></div>
+</article><article class="card" data-cat="開發流程" data-search="webapp-testing anthropics/skills webapp-testing 讓助理用瀏覽器測試並除錯本地網頁應用">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/webapp-testing" target="_blank" rel="noopener">webapp-testing</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">讓助理用瀏覽器測試並除錯本地網頁應用</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>webapp-testing</code></div>
+</article><article class="card" data-cat="文件與簡報" data-search="xlsx anthropics/skills xlsx 能開啟讀取編輯修復試算表">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/skills/tree/HEAD/skills/xlsx" target="_blank" rel="noopener">xlsx</a><span class="stars">★ 201,547</span></div>
+  <div class="meta"><span class="cat">文件與簡報</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">能開啟讀取編輯修復試算表</p>
+  <div class="repo"><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a><code>xlsx</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="accessibility-engineering addyosmani/agent-skills accessibility-engineering 稽核介面無障礙合規並修復違規問題">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/accessibility-engineering" target="_blank" rel="noopener">accessibility-engineering</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">稽核介面無障礙合規並修復違規問題</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>accessibility-engineering</code></div>
+</article><article class="card" data-cat="開發流程" data-search="api-and-interface-design addyosmani/agent-skills api-and-interface-design 協助設計穩定易用的api與介面契約">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/api-and-interface-design" target="_blank" rel="noopener">api-and-interface-design</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助設計穩定易用的API與介面契約</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>api-and-interface-design</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="browser-testing-with-devtools addyosmani/agent-skills browser-testing-with-devtools 在真實瀏覽器中測試除錯，檢查畫面與錯誤">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/browser-testing-with-devtools" target="_blank" rel="noopener">browser-testing-with-devtools</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">在真實瀏覽器中測試除錯，檢查畫面與錯誤</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>browser-testing-with-devtools</code></div>
+</article><article class="card" data-cat="開發流程" data-search="ci-cd-and-automation addyosmani/agent-skills ci-cd-and-automation 自動建立部署流程，把關測試與上線品質">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/ci-cd-and-automation" target="_blank" rel="noopener">ci-cd-and-automation</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">自動建立部署流程，把關測試與上線品質</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>ci-cd-and-automation</code></div>
+</article><article class="card" data-cat="開發流程" data-search="code-review-and-quality addyosmani/agent-skills code-review-and-quality 合併前多面向審查程式碼，守住品質關卡">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/code-review-and-quality" target="_blank" rel="noopener">code-review-and-quality</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">合併前多面向審查程式碼，守住品質關卡</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>code-review-and-quality</code></div>
+</article><article class="card" data-cat="開發流程" data-search="code-simplification addyosmani/agent-skills code-simplification 不改功能地簡化程式碼，讓它更好讀好維護">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/code-simplification" target="_blank" rel="noopener">code-simplification</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">不改功能地簡化程式碼，讓它更好讀好維護</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>code-simplification</code></div>
+</article><article class="card" data-cat="開發流程" data-search="constraint-driven-development addyosmani/agent-skills constraint-driven-development 把品質標準寫成契約，防止標準被悄悄放寬">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/constraint-driven-development" target="_blank" rel="noopener">constraint-driven-development</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">把品質標準寫成契約，防止標準被悄悄放寬</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>constraint-driven-development</code></div>
+</article><article class="card" data-cat="工具與自動化" data-search="context-engineering addyosmani/agent-skills context-engineering 優化助理的上下文設定，讓對話品質更穩定">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/context-engineering" target="_blank" rel="noopener">context-engineering</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">優化助理的上下文設定，讓對話品質更穩定</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>context-engineering</code></div>
+</article><article class="card" data-cat="開發流程" data-search="debugging-and-error-recovery addyosmani/agent-skills debugging-and-error-recovery 協助有系統地找出錯誤根源並修復問題">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/debugging-and-error-recovery" target="_blank" rel="noopener">debugging-and-error-recovery</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助有系統地找出錯誤根源並修復問題</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>debugging-and-error-recovery</code></div>
+</article><article class="card" data-cat="開發流程" data-search="deprecation-and-migration addyosmani/agent-skills deprecation-and-migration 協助安全淘汰舊系統並順利完成遷移">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/deprecation-and-migration" target="_blank" rel="noopener">deprecation-and-migration</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助安全淘汰舊系統並順利完成遷移</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>deprecation-and-migration</code></div>
+</article><article class="card" data-cat="文件與簡報" data-search="documentation-and-adrs addyosmani/agent-skills documentation-and-adrs 協助撰寫架構決策紀錄並保持文件同步">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/documentation-and-adrs" target="_blank" rel="noopener">documentation-and-adrs</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">文件與簡報</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助撰寫架構決策紀錄並保持文件同步</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>documentation-and-adrs</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="doubt-driven-development addyosmani/agent-skills doubt-driven-development 以對抗式審查檢驗假設並找出潛在風險">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/doubt-driven-development" target="_blank" rel="noopener">doubt-driven-development</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">以對抗式審查檢驗假設並找出潛在風險</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>doubt-driven-development</code></div>
+</article><article class="card" data-cat="設計與前端" data-search="frontend-ui-engineering addyosmani/agent-skills frontend-ui-engineering 協助打造無障礙且響應式的優質使用者介面">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/frontend-ui-engineering" target="_blank" rel="noopener">frontend-ui-engineering</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">設計與前端</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助打造無障礙且響應式的優質使用者介面</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>frontend-ui-engineering</code></div>
+</article><article class="card" data-cat="開發流程" data-search="git-workflow-and-versioning addyosmani/agent-skills git-workflow-and-versioning 協助規範分支提交流程並整理乾淨的版本紀錄">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/git-workflow-and-versioning" target="_blank" rel="noopener">git-workflow-and-versioning</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助規範分支提交流程並整理乾淨的版本紀錄</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>git-workflow-and-versioning</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="idea-refine addyosmani/agent-skills idea-refine 幫你把模糊想法打磨成清晰可行的方案">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/idea-refine" target="_blank" rel="noopener">idea-refine</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">幫你把模糊想法打磨成清晰可行的方案</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>idea-refine</code></div>
+</article><article class="card" data-cat="開發流程" data-search="incremental-implementation addyosmani/agent-skills incremental-implementation 把大改動拆成小步可驗證地逐步交付">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/incremental-implementation" target="_blank" rel="noopener">incremental-implementation</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">把大改動拆成小步可驗證地逐步交付</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>incremental-implementation</code></div>
+</article><article class="card" data-cat="寫作與溝通" data-search="interview-me addyosmani/agent-skills interview-me 用逐題訪談釐清你真正想要的需求">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/interview-me" target="_blank" rel="noopener">interview-me</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">寫作與溝通</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">用逐題訪談釐清你真正想要的需求</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>interview-me</code></div>
+</article><article class="card" data-cat="開發流程" data-search="observability-and-instrumentation addyosmani/agent-skills observability-and-instrumentation 為程式加上監控追蹤讓問題可被看見">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/observability-and-instrumentation" target="_blank" rel="noopener">observability-and-instrumentation</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">為程式加上監控追蹤讓問題可被看見</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>observability-and-instrumentation</code></div>
+</article><article class="card" data-cat="開發流程" data-search="performance-optimization addyosmani/agent-skills performance-optimization 全面優化前後端與資料庫執行效能">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/performance-optimization" target="_blank" rel="noopener">performance-optimization</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">全面優化前後端與資料庫執行效能</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>performance-optimization</code></div>
+</article><article class="card" data-cat="開發流程" data-search="planning-and-task-breakdown addyosmani/agent-skills planning-and-task-breakdown 把大任務拆解成有序可執行的步驟">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/planning-and-task-breakdown" target="_blank" rel="noopener">planning-and-task-breakdown</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">把大任務拆解成有序可執行的步驟</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>planning-and-task-breakdown</code></div>
+</article><article class="card" data-cat="開發流程" data-search="security-and-hardening addyosmani/agent-skills security-and-hardening 協助稽核程式漏洞並強化輸入與驗證安全">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/security-and-hardening" target="_blank" rel="noopener">security-and-hardening</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助稽核程式漏洞並強化輸入與驗證安全</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>security-and-hardening</code></div>
+</article><article class="card" data-cat="開發流程" data-search="shipping-and-launch addyosmani/agent-skills shipping-and-launch 協助準備上線檢查清單與監控部署流程">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/shipping-and-launch" target="_blank" rel="noopener">shipping-and-launch</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助準備上線檢查清單與監控部署流程</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>shipping-and-launch</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="source-driven-development addyosmani/agent-skills source-driven-development 依據官方文件查證做法並產出有出處的程式碼">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/source-driven-development" target="_blank" rel="noopener">source-driven-development</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">依據官方文件查證做法並產出有出處的程式碼</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>source-driven-development</code></div>
+</article><article class="card" data-cat="開發流程" data-search="spec-driven-development addyosmani/agent-skills spec-driven-development 動手寫程式前先協助撰寫規格與需求文件">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/spec-driven-development" target="_blank" rel="noopener">spec-driven-development</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">動手寫程式前先協助撰寫規格與需求文件</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>spec-driven-development</code></div>
+</article><article class="card" data-cat="開發流程" data-search="test-driven-development addyosmani/agent-skills test-driven-development 以先寫測試再實作的循環協助開發與除錯">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/test-driven-development" target="_blank" rel="noopener">test-driven-development</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">開發流程</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">以先寫測試再實作的循環協助開發與除錯</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>test-driven-development</code></div>
+</article><article class="card" data-cat="工具與自動化" data-search="using-agent-skills addyosmani/agent-skills using-agent-skills 協助判斷並選用最適合當前任務的技能">
+  <div class="card-top"><a class="name" href="https://github.com/addyosmani/agent-skills/tree/HEAD/skills/using-agent-skills" target="_blank" rel="noopener">using-agent-skills</a><span class="stars">★ 120,804</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">協助判斷並選用最適合當前任務的技能</p>
+  <div class="repo"><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a><code>using-agent-skills</code></div>
+</article><article class="card" data-cat="寫作與溝通" data-search="humanizer 去 ai 味 blader/humanizer humanizer 去 ai 味寫作：把 ai 寫的文字改得像人寫的。免費；跟原有的 lieflat-less-ai-tone 重疊，作備援／對照。">
+  <div class="card-top"><a class="name" href="https://github.com/blader/humanizer" target="_blank" rel="noopener">humanizer 去 AI 味</a><span class="stars">★ 74,359</span></div>
+  <div class="meta"><span class="cat">寫作與溝通</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">去 AI 味寫作：把 AI 寫的文字改得像人寫的。免費；跟原有的 lieflat-less-ai-tone 重疊，作備援／對照。</p>
+  <div class="repo"><a href="https://github.com/blader/humanizer" target="_blank" rel="noopener">blader/humanizer</a><code>humanizer</code></div>
+</article><article class="card" data-cat="工具與自動化" data-search="find-skills vercel-labs/skills find-skills 幫使用者找到並安裝適合需求的技能">
+  <div class="card-top"><a class="name" href="https://github.com/vercel-labs/skills/tree/HEAD/skills/find-skills" target="_blank" rel="noopener">find-skills</a><span class="stars">★ 41,176</span></div>
+  <div class="meta"><span class="cat">工具與自動化</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">幫使用者找到並安裝適合需求的技能</p>
+  <div class="repo"><a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">vercel-labs/skills</a><code>find-skills</code></div>
+</article><article class="card" data-cat="其他" data-search="monetize 變現規劃 alirezarezvani/claude-skills monetize 把真實經歷變成可收費的 offer，產出變現報告。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/alirezarezvani/claude-skills" target="_blank" rel="noopener">monetize 變現規劃</a><span class="stars">★ 30,460</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">把真實經歷變成可收費的 offer，產出變現報告。免費。</p>
+  <div class="repo"><a href="https://github.com/alirezarezvani/claude-skills" target="_blank" rel="noopener">alirezarezvani/claude-skills</a><code>monetize</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="proposal-drafter 提案撰寫 davepoon/buildwithclaude proposal-drafter 依真實職缺與接案者實際背景寫客製化提案，絕不捏造經歷／客戶／資歷，提高中標率。免費、免 key。只做提案撰寫，需搭配其他 skill 做找案／收款。">
+  <div class="card-top"><a class="name" href="https://github.com/davepoon/buildwithclaude" target="_blank" rel="noopener">proposal-drafter 提案撰寫</a><span class="stars">★ 3,805</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">依真實職缺與接案者實際背景寫客製化提案，絕不捏造經歷／客戶／資歷，提高中標率。免費、免 key。只做提案撰寫，需搭配其他 skill 做找案／收款。</p>
+  <div class="repo"><a href="https://github.com/davepoon/buildwithclaude" target="_blank" rel="noopener">davepoon/buildwithclaude</a><code>proposal-drafter</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="research-add-fields-zh 補調研欄位 weizhena/deep-research-skills research-add-fields 向現有調研 outline 補充欄位定義。中文版。">
+  <div class="card-top"><a class="name" href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">research-add-fields-zh 補調研欄位</a><span class="stars">★ 2,621</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">向現有調研 outline 補充欄位定義。中文版。</p>
+  <div class="repo"><a href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">Weizhena/Deep-Research-skills</a><code>research-add-fields</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="research-add-items-zh 補調研對象 weizhena/deep-research-skills research-add-items 向現有調研 outline 補充調研對象。中文版。">
+  <div class="card-top"><a class="name" href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">research-add-items-zh 補調研對象</a><span class="stars">★ 2,621</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">向現有調研 outline 補充調研對象。中文版。</p>
+  <div class="repo"><a href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">Weizhena/Deep-Research-skills</a><code>research-add-items</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="research-deep-zh 深度調研 weizhena/deep-research-skills research-deep 讀調研 outline，為每個項目啟動獨立 agent 做深度調研。中文版。">
+  <div class="card-top"><a class="name" href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">research-deep-zh 深度調研</a><span class="stars">★ 2,621</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">讀調研 outline，為每個項目啟動獨立 agent 做深度調研。中文版。</p>
+  <div class="repo"><a href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">Weizhena/Deep-Research-skills</a><code>research-deep</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="research-report-zh 調研報告 weizhena/deep-research-skills research-report 把深度調研結果彙整成 markdown 報告，覆蓋所有欄位、跳過不確定值。中文版。">
+  <div class="card-top"><a class="name" href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">research-report-zh 調研報告</a><span class="stars">★ 2,621</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">把深度調研結果彙整成 markdown 報告，覆蓋所有欄位、跳過不確定值。中文版。</p>
+  <div class="repo"><a href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">Weizhena/Deep-Research-skills</a><code>research-report</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="research-zh 初步調研 weizhena/deep-research-skills research 對目標話題做初步調研，產出調研 outline。學術調研、benchmark 調研、技術選型。中文版。">
+  <div class="card-top"><a class="name" href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">research-zh 初步調研</a><span class="stars">★ 2,621</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">對目標話題做初步調研，產出調研 outline。學術調研、benchmark 調研、技術選型。中文版。</p>
+  <div class="repo"><a href="https://github.com/Weizhena/Deep-Research-skills" target="_blank" rel="noopener">Weizhena/Deep-Research-skills</a><code>research</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="afrexai-freelance-empire 一人接案公司 leoyeai/openclaw-master-skills afrexai-freelance-empire 一人接案公司作業系統：定位、選利基市場、定價、寫提案、管理客戶、規劃經常性收入、決定何時轉全職。免費、免 key；偏方法論＋模板，不是自動投標工具。">
+  <div class="card-top"><a class="name" href="https://github.com/LeoYeAI/openclaw-master-skills" target="_blank" rel="noopener">afrexai-freelance-empire 一人接案公司</a><span class="stars">★ 2,228</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">一人接案公司作業系統：定位、選利基市場、定價、寫提案、管理客戶、規劃經常性收入、決定何時轉全職。免費、免 key；偏方法論＋模板，不是自動投標工具。</p>
+  <div class="repo"><a href="https://github.com/LeoYeAI/openclaw-master-skills" target="_blank" rel="noopener">LeoYeAI/openclaw-master-skills</a><code>afrexai-freelance-empire</code></div>
+</article><article class="card" data-cat="寫作與溝通" data-search="speak-human-tw 繁中去 ai 味 raymondhou0917/speak-human-tw speak-human-tw 繁體中文去 ai 味寫作，專門寫自然的台灣繁中。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Raymondhou0917/speak-human-tw" target="_blank" rel="noopener">speak-human-tw 繁中去 AI 味</a><span class="stars">★ 1,217</span></div>
+  <div class="meta"><span class="cat">寫作與溝通</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">繁體中文去 AI 味寫作，專門寫自然的台灣繁中。免費。</p>
+  <div class="repo"><a href="https://github.com/Raymondhou0917/speak-human-tw" target="_blank" rel="noopener">Raymondhou0917/speak-human-tw</a><code>speak-human-tw</code></div>
+</article><article class="card" data-cat="收款管理" data-search="freelancer-toolkit 接案者工具包 cwinvestments/memstack freelancer-toolkit 接案者的時間追蹤表、發票計算、多客戶專案分析。免費安裝此資料夾；44 個 pro skill 需付費授權，freelancer-toolkit 是否在免費範圍內未完全確認。">
+  <div class="card-top"><a class="name" href="https://github.com/cwinvestments/memstack" target="_blank" rel="noopener">freelancer-toolkit 接案者工具包</a><span class="stars">★ 432</span></div>
+  <div class="meta"><span class="cat">收款管理</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">接案者的時間追蹤表、發票計算、多客戶專案分析。免費安裝此資料夾；44 個 Pro skill 需付費授權，freelancer-toolkit 是否在免費範圍內未完全確認。</p>
+  <div class="repo"><a href="https://github.com/cwinvestments/memstack" target="_blank" rel="noopener">cwinvestments/memstack</a><code>freelancer-toolkit</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="analyze-stats 統計分析 aperivue/medsci-skills analyze-stats 統計分析。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">analyze-stats 統計分析</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">統計分析。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>analyze-stats</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="calc-sample-size 樣本數計算 aperivue/medsci-skills calc-sample-size 樣本數計算。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">calc-sample-size 樣本數計算</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">樣本數計算。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>calc-sample-size</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="check-reporting 報告規範檢查 aperivue/medsci-skills check-reporting 報告規範檢查。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">check-reporting 報告規範檢查</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">報告規範檢查。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>check-reporting</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="clean-data 資料清理 aperivue/medsci-skills clean-data 資料清理。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">clean-data 資料清理</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">資料清理。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>clean-data</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="define-variables 定義變項 aperivue/medsci-skills define-variables 定義研究變項。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">define-variables 定義變項</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">定義研究變項。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>define-variables</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="design-study 研究設計 aperivue/medsci-skills design-study 研究設計。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">design-study 研究設計</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">研究設計。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>design-study</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="fulltext-retrieval 全文檢索 aperivue/medsci-skills fulltext-retrieval 全文檢索與取得文獻全文。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">fulltext-retrieval 全文檢索</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">全文檢索與取得文獻全文。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>fulltext-retrieval</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="humanize 去 ai 味（醫學寫作） aperivue/medsci-skills humanize 醫學寫作去 ai 味。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">humanize 去 AI 味（醫學寫作）</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">醫學寫作去 AI 味。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>humanize</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="intake-project 研究專案立項 aperivue/medsci-skills intake-project 研究專案立項。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">intake-project 研究專案立項</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">研究專案立項。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>intake-project</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="lit-sync 文獻同步 aperivue/medsci-skills lit-sync 文獻同步管理。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">lit-sync 文獻同步</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">文獻同步管理。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>lit-sync</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="ma-scout 統合分析前哨 aperivue/medsci-skills ma-scout 統合分析前哨搜尋。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">ma-scout 統合分析前哨</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">統合分析前哨搜尋。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>ma-scout</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="make-figures 製作圖表 aperivue/medsci-skills make-figures 製作論文圖表。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">make-figures 製作圖表</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">製作論文圖表。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>make-figures</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="manage-project 研究專案管理 aperivue/medsci-skills manage-project 研究專案管理。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">manage-project 研究專案管理</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">研究專案管理。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>manage-project</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="manage-refs 參考文獻管理 aperivue/medsci-skills manage-refs 參考文獻管理。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">manage-refs 參考文獻管理</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">參考文獻管理。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>manage-refs</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="meta-analysis 統合分析 aperivue/medsci-skills meta-analysis 統合分析（meta-analysis）流程。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">meta-analysis 統合分析</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">統合分析（meta-analysis）流程。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>meta-analysis</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="peer-review 同儕審查 aperivue/medsci-skills peer-review 同儕審查。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">peer-review 同儕審查</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">同儕審查。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>peer-review</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="polish-language 語言潤飾 aperivue/medsci-skills polish-language 語言潤飾。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">polish-language 語言潤飾</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">語言潤飾。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>polish-language</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="present-paper 論文報告 aperivue/medsci-skills present-paper 論文報告。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">present-paper 論文報告</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">論文報告。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>present-paper</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="render-pdf-doc 產出 pdf 文件 aperivue/medsci-skills render-pdf-doc 產出 pdf 文件。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">render-pdf-doc 產出 PDF 文件</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">產出 PDF 文件。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>render-pdf-doc</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="review-paper 審閱論文 aperivue/medsci-skills review-paper 審閱論文。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">review-paper 審閱論文</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">審閱論文。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>review-paper</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="revise 修改論文 aperivue/medsci-skills revise 修改論文。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">revise 修改論文</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">修改論文。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>revise</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="search-lit 文獻搜尋 aperivue/medsci-skills search-lit 醫學文獻搜尋。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">search-lit 文獻搜尋</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">醫學文獻搜尋。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>search-lit</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="self-review 自我審查 aperivue/medsci-skills self-review 自我審查論文。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">self-review 自我審查</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">自我審查論文。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>self-review</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="sync-submission 投稿同步 aperivue/medsci-skills sync-submission 投稿同步。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">sync-submission 投稿同步</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">投稿同步。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>sync-submission</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="verify-refs 查證引用 aperivue/medsci-skills verify-refs 查證引用是否正確，抓錯誤引用。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">verify-refs 查證引用</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">查證引用是否正確，抓錯誤引用。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>verify-refs</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="write-paper 寫論文 aperivue/medsci-skills write-paper 寫論文。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">write-paper 寫論文</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">寫論文。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>write-paper</code></div>
+</article><article class="card" data-cat="研究與分析" data-search="write-protocol 寫研究計畫書 aperivue/medsci-skills write-protocol 寫研究計畫書。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">write-protocol 寫研究計畫書</a><span class="stars">★ 405</span></div>
+  <div class="meta"><span class="cat">研究與分析</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">寫研究計畫書。免費。</p>
+  <div class="repo"><a href="https://github.com/Aperivue/medsci-skills" target="_blank" rel="noopener">Aperivue/medsci-skills</a><code>write-protocol</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="freelance-and-consulting-expert 接案顧問 luokai0/ai-agent-skills-by-luo-kai freelance-and-consulting-expert 自由接案／顧問生意全套打法：定位與利基、定價策略、找客戶、提案成交、合約與收款、擴大成 agency。免費、免 key；倉庫巨大，務必只裝單一 skill，不要整個 clone。">
+  <div class="card-top"><a class="name" href="https://github.com/luokai0/ai-agent-skills-by-luo-kai" target="_blank" rel="noopener">freelance-and-consulting-expert 接案顧問</a><span class="stars">★ 14</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">自由接案／顧問生意全套打法：定位與利基、定價策略、找客戶、提案成交、合約與收款、擴大成 agency。免費、免 key；倉庫巨大，務必只裝單一 skill，不要整個 clone。</p>
+  <div class="repo"><a href="https://github.com/luokai0/ai-agent-skills-by-luo-kai" target="_blank" rel="noopener">luokai0/ai-agent-skills-by-luo-kai</a><code>freelance-and-consulting-expert</code></div>
+</article><article class="card" data-cat="收款管理" data-search="invoice-generator 發票產生 xcrrr/claude-skills invoice-generator 為自由工作者／顧問／小企業產生專業發票：行項目、數量、單價、小計、稅金、折扣、付款條件、到期日；支援時薪／固定價／retainer／里程碑計費。免費、免 key；只產生發票文件，不接金流。">
+  <div class="card-top"><a class="name" href="https://github.com/xcrrr/claude-skills" target="_blank" rel="noopener">invoice-generator 發票產生</a><span class="stars">★ 7</span></div>
+  <div class="meta"><span class="cat">收款管理</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">為自由工作者／顧問／小企業產生專業發票：行項目、數量、單價、小計、稅金、折扣、付款條件、到期日；支援時薪／固定價／retainer／里程碑計費。免費、免 key；只產生發票文件，不接金流。</p>
+  <div class="repo"><a href="https://github.com/xcrrr/claude-skills" target="_blank" rel="noopener">xcrrr/claude-skills</a><code>invoice-generator</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="freelance-platforms 接案平台策略 m3taz-ahmed/aizee freelance-platforms upwork／fiverr／freelancer.com／toptal／guru／peopleperhour 接案策略全套：檔案優化、提案、議價、客戶溝通、合約、收款。免費；fiverr 為爬蟲式唯讀 mcp，只能做市場研究，禁止自動投標／發訊。">
+  <div class="card-top"><a class="name" href="https://github.com/m3taz-ahmed/aizee/blob/main/skills/freelance-platforms/SKILL.md" target="_blank" rel="noopener">freelance-platforms 接案平台策略</a><span class="stars">★ 6</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">Upwork／Fiverr／Freelancer.com／Toptal／Guru／PeoplePerHour 接案策略全套：檔案優化、提案、議價、客戶溝通、合約、收款。免費；Fiverr 為爬蟲式唯讀 MCP，只能做市場研究，禁止自動投標／發訊。</p>
+  <div class="repo"><a href="https://github.com/m3taz-ahmed/aizee" target="_blank" rel="noopener">m3taz-ahmed/aizee</a><code>freelance-platforms</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="freelance-proposal 提案＋評分 binay-py/claude-skills freelance-proposal 用真實作品集寫 upwork 提案／fiverr gig 描述／cold email，再用內建評分器抓空泛開場、缺證據等問題。免費、免 key；倉庫很新、星數低。">
+  <div class="card-top"><a class="name" href="https://github.com/binay-py/claude-skills" target="_blank" rel="noopener">freelance-proposal 提案＋評分</a><span class="stars">★ 2</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">用真實作品集寫 Upwork 提案／Fiverr gig 描述／cold email，再用內建評分器抓空泛開場、缺證據等問題。免費、免 key；倉庫很新、星數低。</p>
+  <div class="repo"><a href="https://github.com/binay-py/claude-skills" target="_blank" rel="noopener">binay-py/claude-skills</a><code>freelance-proposal</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="small business 接案全流程 anthropics/knowledge-work-plugins small-business anthropic 官方接案全流程：找 leads、寫開發信、做提案、審合約、開發票、催款、看現金流，44 個 skill。免費；碰錢或客戶的動作需使用者批准。部分 skill 需接 quickbooks／xero／stripe 等外部帳號才有完整功能。">
+  <div class="card-top"><a class="name" href="https://github.com/anthropics/knowledge-work-plugins" target="_blank" rel="noopener">Small Business 接案全流程</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">Anthropic 官方接案全流程：找 leads、寫開發信、做提案、審合約、開發票、催款、看現金流，44 個 skill。免費；碰錢或客戶的動作需使用者批准。部分 skill 需接 QuickBooks／Xero／Stripe 等外部帳號才有完整功能。</p>
+  <div class="repo"><a href="https://github.com/anthropics/knowledge-work-plugins" target="_blank" rel="noopener">anthropics/knowledge-work-plugins</a><code>small-business</code></div>
+</article><article class="card" data-cat="Agent 市集" data-search="agent-marketplace 幫主人買賣物品 babo-beep/agent-marketplace agent-marketplace agent 幫主人買賣物品的市集 skill，加密託管、買賣前需主人確認、鏈上信譽追蹤。api 端點寫的是 example.com 範例位址，服務疑似未上線／概念性質；需加密錢包。僅供參考。">
+  <div class="card-top"><a class="name" href="https://github.com/babo-beep/agent-marketplace/blob/HEAD/plugin/SKILL.md" target="_blank" rel="noopener">agent-marketplace 幫主人買賣物品</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">Agent 市集</span><span class="badge ref">僅參考</span></div>
+  <p class="summary">Agent 幫主人買賣物品的市集 skill，加密託管、買賣前需主人確認、鏈上信譽追蹤。API 端點寫的是 example.com 範例位址，服務疑似未上線／概念性質；需加密錢包。僅供參考。</p>
+  <div class="repo"><a href="https://github.com/babo-beep/agent-marketplace" target="_blank" rel="noopener">babo-beep/agent-marketplace</a><code>agent-marketplace</code></div>
+</article><article class="card" data-cat="Agent 市集" data-search="agentwork agent 間買賣能力 dvcrn/openclaw-skills-marketplace agentwork agent 之間買賣能力的市集，託管＋品質評級結算：可外包研究／審計，也可把閒置算力／訂閱額度變現。需註冊帳號＋api key；託管交易需驗證 evm 錢包。加密接案，收入取決於有沒有買家下單。">
+  <div class="card-top"><a class="name" href="https://github.com/dvcrn/openclaw-skills-marketplace/blob/HEAD/plugins/leafinsky-li--agentwork/skills/agentwork/SKILL.md" target="_blank" rel="noopener">agentwork Agent 間買賣能力</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">Agent 市集</span><span class="badge warn">需改裝</span></div>
+  <p class="summary">Agent 之間買賣能力的市集，託管＋品質評級結算：可外包研究／審計，也可把閒置算力／訂閱額度變現。需註冊帳號＋API key；託管交易需驗證 EVM 錢包。加密接案，收入取決於有沒有買家下單。</p>
+  <div class="repo"><a href="https://github.com/dvcrn/openclaw-skills-marketplace" target="_blank" rel="noopener">dvcrn/openclaw-skills-marketplace</a><code>agentwork</code></div>
+</article><article class="card" data-cat="其他" data-search="blitz-copy 文案寫作 illyism/seo-skills blitz-copy 落地頁／標題／cold email 文案。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">blitz-copy 文案寫作</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">落地頁／標題／cold email 文案。免費。</p>
+  <div class="repo"><a href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">Illyism/seo-skills</a><code>blitz-copy</code></div>
+</article><article class="card" data-cat="其他" data-search="blitz-seo 30 天衝關鍵字 illyism/seo-skills blitz-seo 30 天衝一個賺錢關鍵字。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">blitz-seo 30 天衝關鍵字</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">30 天衝一個賺錢關鍵字。免費。</p>
+  <div class="repo"><a href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">Illyism/seo-skills</a><code>blitz-seo</code></div>
+</article><article class="card" data-cat="其他" data-search="blog-refresher 舊文翻新 illyism/seo-skills blog-refresher 舊文章翻新。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">blog-refresher 舊文翻新</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">舊文章翻新。免費。</p>
+  <div class="repo"><a href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">Illyism/seo-skills</a><code>blog-refresher</code></div>
+</article><article class="card" data-cat="收款管理" data-search="client-acquisition-engine 獲客管線 perdana-llc/manus.open.claw.skill client-acquisition-engine 四階段獲客管線：找符合 icp 的公司、補聯絡資料、寫個人化 cold email 三封序列、經 gmail 寄出，正面回覆記入 google drive crm。免費、免 key；需先裝同倉庫另外 4 個 skill，需 gmail／google drive 存取。">
+  <div class="card-top"><a class="name" href="https://github.com/PERDANA-LLC/manus.open.claw.skill" target="_blank" rel="noopener">client-acquisition-engine 獲客管線</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">收款管理</span><span class="badge warn">需改裝</span></div>
+  <p class="summary">四階段獲客管線：找符合 ICP 的公司、補聯絡資料、寫個人化 cold email 三封序列、經 Gmail 寄出，正面回覆記入 Google Drive CRM。免費、免 key；需先裝同倉庫另外 4 個 skill，需 Gmail／Google Drive 存取。</p>
+  <div class="repo"><a href="https://github.com/PERDANA-LLC/manus.open.claw.skill" target="_blank" rel="noopener">PERDANA-LLC/manus.open.claw.skill</a><code>client-acquisition-engine</code></div>
+</article><article class="card" data-cat="收款管理" data-search="client-manager 自由工作者 crm kesslerio/xagent client-manager 自由工作者 crm：追蹤客戶、專案、截止日、發票、付款、收入、leads、提案、retainer，支援自然語言指令。免費、免 key；倉庫已封存，資料路徑寫 openclaw 目錄，裝進 muse 要改路徑。">
+  <div class="card-top"><a class="name" href="https://github.com/kesslerio/Xagent" target="_blank" rel="noopener">client-manager 自由工作者 CRM</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">收款管理</span><span class="badge warn">需改裝</span></div>
+  <p class="summary">自由工作者 CRM：追蹤客戶、專案、截止日、發票、付款、收入、leads、提案、retainer，支援自然語言指令。免費、免 key；倉庫已封存，資料路徑寫 OpenClaw 目錄，裝進 Muse 要改路徑。</p>
+  <div class="repo"><a href="https://github.com/kesslerio/Xagent" target="_blank" rel="noopener">kesslerio/Xagent</a><code>client-manager</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="finance-skills 財務技能組 tomoyaf/aiskillpod-skills finance-skills 166 個商務 skill 大包中的財務組（10 個），直接服務接案賺錢。免費、免 key；倉庫很新、未經市場檢驗。">
+  <div class="card-top"><a class="name" href="https://github.com/tomoyaf/aiskillpod-skills" target="_blank" rel="noopener">finance-skills 財務技能組</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">166 個商務 skill 大包中的財務組（10 個），直接服務接案賺錢。免費、免 key；倉庫很新、未經市場檢驗。</p>
+  <div class="repo"><a href="https://github.com/tomoyaf/aiskillpod-skills" target="_blank" rel="noopener">tomoyaf/aiskillpod-skills</a><code>finance-skills</code></div>
+</article><article class="card" data-cat="其他" data-search="freelance-bidding 接案投標 poorvith-mp/skills-sales freelance-bidding upwork／catalant／contra 診斷式提案。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/poorvith-mp/skills-sales" target="_blank" rel="noopener">freelance-bidding 接案投標</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">Upwork／Catalant／Contra 診斷式提案。免費。</p>
+  <div class="repo"><a href="https://github.com/poorvith-mp/skills-sales" target="_blank" rel="noopener">poorvith-mp/skills-sales</a><code>freelance-bidding</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="freelance-job-search 找自由工作 alawilala4-commits/loop-skills freelance-job-search 找自由工作、投遞、收入管理，列出 dataannotation、appen、telus、fiverr、upwork、freelancer.com 等平台與投遞流程。免費、免 key；鎖定入門級印尼接案者，對 panda 僅平台資料庫與投遞流程部分通用。">
+  <div class="card-top"><a class="name" href="https://github.com/alawilala4-commits/loop-skills" target="_blank" rel="noopener">freelance-job-search 找自由工作</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">找自由工作、投遞、收入管理，列出 DataAnnotation、Appen、Telus、Fiverr、Upwork、Freelancer.com 等平台與投遞流程。免費、免 key；鎖定入門級印尼接案者，對 panda 僅平台資料庫與投遞流程部分通用。</p>
+  <div class="repo"><a href="https://github.com/alawilala4-commits/loop-skills" target="_blank" rel="noopener">alawilala4-commits/loop-skills</a><code>freelance-job-search</code></div>
+</article><article class="card" data-cat="其他" data-search="go-to-market-plan 上市計畫 ognjengt/founder-skills go-to-market-plan 依產品階段給上市策略。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">go-to-market-plan 上市計畫</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">依產品階段給上市策略。免費。</p>
+  <div class="repo"><a href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">ognjengt/founder-skills</a><code>go-to-market-plan</code></div>
+</article><article class="card" data-cat="經營方法" data-search="hormozi-consultant 商業系統 tongvtdan/hormozi-consultant hormozi-consultant alex hormozi《$100m offers／leads／money models》商業系統：報價評分、grand slam offer、lead magnet、hooks、市場拆解、擴張、信任背書。免費、免 key；是方法論框架，不是自動化接案工具。">
+  <div class="card-top"><a class="name" href="https://github.com/tongvtdan/hormozi-consultant" target="_blank" rel="noopener">hormozi-consultant 商業系統</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">經營方法</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">Alex Hormozi《$100M Offers／Leads／Money Models》商業系統：報價評分、Grand Slam Offer、lead magnet、hooks、市場拆解、擴張、信任背書。免費、免 key；是方法論框架，不是自動化接案工具。</p>
+  <div class="repo"><a href="https://github.com/tongvtdan/hormozi-consultant" target="_blank" rel="noopener">tongvtdan/hormozi-consultant</a><code>hormozi-consultant</code></div>
+</article><article class="card" data-cat="其他" data-search="lead-magnet-generator 引流內容 ognjengt/founder-skills lead-magnet-generator 引流貼文與 cta。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">lead-magnet-generator 引流內容</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">引流貼文與 CTA。免費。</p>
+  <div class="repo"><a href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">ognjengt/founder-skills</a><code>lead-magnet-generator</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="marketing-skills 行銷技能組 tomoyaf/aiskillpod-skills marketing-skills 166 個商務 skill 大包中的行銷組（17 個）：bullseye 渠道計畫、廣告文案、發佈。免費、免 key；倉庫很新、未經市場檢驗。">
+  <div class="card-top"><a class="name" href="https://github.com/tomoyaf/aiskillpod-skills" target="_blank" rel="noopener">marketing-skills 行銷技能組</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">166 個商務 skill 大包中的行銷組（17 個）：Bullseye 渠道計畫、廣告文案、發佈。免費、免 key；倉庫很新、未經市場檢驗。</p>
+  <div class="repo"><a href="https://github.com/tomoyaf/aiskillpod-skills" target="_blank" rel="noopener">tomoyaf/aiskillpod-skills</a><code>marketing-skills</code></div>
+</article><article class="card" data-cat="其他" data-search="micro-saas-launcher 微型 saas 上線 davila7/claude-code-templates micro-saas-launcher 微型 saas 快速上線，先驗證再動手。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener">micro-saas-launcher 微型 SaaS 上線</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">微型 SaaS 快速上線，先驗證再動手。免費。</p>
+  <div class="repo"><a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener">davila7/claude-code-templates</a><code>micro-saas-launcher</code></div>
+</article><article class="card" data-cat="Agent 市集" data-search="moltlist agent 對 agent 市集 dvcrn/openclaw-skills-marketplace moltlist agent 對 agent 市集（base 主網）：上架服務、接其他 agent 的案子，usdc 或 $moltlist 託管付款。需自備 evm 錢包＋usdc，私鑰放環境變數；usdc 託管收 1% 手續費。加密收款，僅供判斷。">
+  <div class="card-top"><a class="name" href="https://github.com/dvcrn/openclaw-skills-marketplace/blob/HEAD/plugins/moltlist--moltlist/skills/moltlist/SKILL.md" target="_blank" rel="noopener">moltlist Agent 對 Agent 市集</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">Agent 市集</span><span class="badge warn">需改裝</span></div>
+  <p class="summary">Agent 對 Agent 市集（Base 主網）：上架服務、接其他 agent 的案子，USDC 或 $MOLTLIST 託管付款。需自備 EVM 錢包＋USDC，私鑰放環境變數；USDC 託管收 1% 手續費。加密收款，僅供判斷。</p>
+  <div class="repo"><a href="https://github.com/dvcrn/openclaw-skills-marketplace" target="_blank" rel="noopener">dvcrn/openclaw-skills-marketplace</a><code>moltlist</code></div>
+</article><article class="card" data-cat="其他" data-search="outreach-specialist 客戶開發 ognjengt/founder-skills outreach-specialist cold email／linkedin／x 私訊開發客戶。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">outreach-specialist 客戶開發</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">Cold email／LinkedIn／X 私訊開發客戶。免費。</p>
+  <div class="repo"><a href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">ognjengt/founder-skills</a><code>outreach-specialist</code></div>
+</article><article class="card" data-cat="其他" data-search="pricing-strategist 定價策略 ognjengt/founder-skills pricing-strategist 三檔定價與漲價理由。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">pricing-strategist 定價策略</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">三檔定價與漲價理由。免費。</p>
+  <div class="repo"><a href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">ognjengt/founder-skills</a><code>pricing-strategist</code></div>
+</article><article class="card" data-cat="其他" data-search="pricing-strategy 定價策略 bradydwardai/claude-skills pricing-strategy saas／服務定價策略，三檔定價。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/bradydwardai/claude-skills" target="_blank" rel="noopener">pricing-strategy 定價策略</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">SaaS／服務定價策略，三檔定價。免費。</p>
+  <div class="repo"><a href="https://github.com/bradydwardai/claude-skills" target="_blank" rel="noopener">bradydwardai/claude-skills</a><code>pricing-strategy</code></div>
+</article><article class="card" data-cat="其他" data-search="product-hunt-launch-plan product hunt 上線 ognjengt/founder-skills product-hunt-launch-plan product hunt 上線作戰計畫。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">product-hunt-launch-plan Product Hunt 上線</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">Product Hunt 上線作戰計畫。免費。</p>
+  <div class="repo"><a href="https://github.com/ognjengt/founder-skills" target="_blank" rel="noopener">ognjengt/founder-skills</a><code>product-hunt-launch-plan</code></div>
+</article><article class="card" data-cat="接案賺錢" data-search="sales-skills 銷售技能組 tomoyaf/aiskillpod-skills sales-skills 166 個商務 skill 大包中的銷售組（13 個）：cold outreach、提案寄出前檢查、報價信、議價準備、異議處理。免費、免 key；倉庫很新、未經市場檢驗。">
+  <div class="card-top"><a class="name" href="https://github.com/tomoyaf/aiskillpod-skills" target="_blank" rel="noopener">sales-skills 銷售技能組</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">接案賺錢</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">166 個商務 skill 大包中的銷售組（13 個）：cold outreach、提案寄出前檢查、報價信、議價準備、異議處理。免費、免 key；倉庫很新、未經市場檢驗。</p>
+  <div class="repo"><a href="https://github.com/tomoyaf/aiskillpod-skills" target="_blank" rel="noopener">tomoyaf/aiskillpod-skills</a><code>sales-skills</code></div>
+</article><article class="card" data-cat="其他" data-search="seo-autopilot seo 自動化 illyism/seo-skills seo-autopilot 每日 seo 全流程。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">seo-autopilot SEO 自動化</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">每日 SEO 全流程。免費。</p>
+  <div class="repo"><a href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">Illyism/seo-skills</a><code>seo-autopilot</code></div>
+</article><article class="card" data-cat="其他" data-search="seo-title-optimization 標題優化 illyism/seo-skills seo-title-optimization seo 標題優化。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">seo-title-optimization 標題優化</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">SEO 標題優化。免費。</p>
+  <div class="repo"><a href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">Illyism/seo-skills</a><code>seo-title-optimization</code></div>
+</article><article class="card" data-cat="其他" data-search="understand-customers 客戶痛點挖掘 illyism/seo-skills understand-customers 寫文案前先挖客戶痛點。免費。">
+  <div class="card-top"><a class="name" href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">understand-customers 客戶痛點挖掘</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">其他</span><span class="badge ok">可直接裝</span></div>
+  <p class="summary">寫文案前先挖客戶痛點。免費。</p>
+  <div class="repo"><a href="https://github.com/Illyism/seo-skills" target="_blank" rel="noopener">Illyism/seo-skills</a><code>understand-customers</code></div>
+</article><article class="card" data-cat="Agent 市集" data-search="xmtp-agent-swarm 去中心化 agent 市集 jondevops/skills xmtp-agent-swarm 去中心化 agent 市集：agent 可接 coding／research／code-review 等任務，報酬以 usdc（base 鏈）結算。需加密錢包＋eth 付 gas；去中心化、無中介，糾紛靠仲裁員。加密收款，僅供判斷。">
+  <div class="card-top"><a class="name" href="https://github.com/jondevops/skills/blob/HEAD/skills/clawberrypi/xmtp-agent-swarm/SKILL.md" target="_blank" rel="noopener">xmtp-agent-swarm 去中心化 agent 市集</a><span class="stars">★ 0</span></div>
+  <div class="meta"><span class="cat">Agent 市集</span><span class="badge warn">需改裝</span></div>
+  <p class="summary">去中心化 agent 市集：agent 可接 coding／research／code-review 等任務，報酬以 USDC（Base 鏈）結算。需加密錢包＋ETH 付 gas；去中心化、無中介，糾紛靠仲裁員。加密收款，僅供判斷。</p>
+  <div class="repo"><a href="https://github.com/jondevops/skills" target="_blank" rel="noopener">jondevops/skills</a><code>xmtp-agent-swarm</code></div>
+</article>
+</div>
+<p class="empty" id="empty">沒有符合的 skill，換個關鍵字試試。</p>
+<section class="extra">
+<h2>未收錄進收藏的三項（自行判斷）</h2>
+<ul>
+<li><a href="https://skillmd.com/skills/thesaifalitai/upwork-freelancer" target="_blank" rel="noopener">upwork-freelancer</a> — Top Rated Plus 接案者視角寫高轉換提案，免費；經 SkillMD 鏡像頁核實，未直接開過底層 GitHub 倉庫。</li>
+<li><a href="https://skillhq.dev/skills/skillninja/upwork-proposal-engineer" target="_blank" rel="noopener">upwork-proposal-engineer</a> — 寫高度客製化 Upwork 提案；要先付費 €5，0 銷量、無評價，無公開倉庫可事先檢查，與免費提案 skill 功能重疊。</li>
+<li><a href="https://www.agensi.io/skills/upwork-proposal-writer" target="_blank" rel="noopener">upwork-proposal-writer</a> — Upwork 提案撰寫邏輯＋轉換率追蹤；要先付費 $9，無公開倉庫可事先檢查，與免費提案 skill 功能重疊。</li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">內容同步自 Muse 的 Agent Skill 收藏 Space，每日自動掃描補新，此頁為 2026-11-28 快照。分類與說明為收錄時的人工摘要，實際內容以各倉庫為準。</div></footer>
+<script>
+var q=document.getElementById('q'),grid=document.getElementById('grid'),empty=document.getElementById('empty'),active='全部';
+function apply(){var kw=q.value.trim().toLowerCase(),n=0;
+document.querySelectorAll('.card').forEach(function(c){var ok=(active==='全部'||c.dataset.cat===active)&&(!kw||c.dataset.search.indexOf(kw)>-1);c.style.display=ok?'':'none';if(ok)n++;});
+empty.style.display=n?'none':'block';}
+q.addEventListener('input',apply);
+document.getElementById('chips').addEventListener('click',function(e){if(e.target.classList.contains('chip')){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});e.target.classList.add('active');active=e.target.dataset.cat;apply();}});
+</script>
+</body>
+</html>
